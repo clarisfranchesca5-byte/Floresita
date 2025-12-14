@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti 🌻</title>
+
+<style>
+  body {
+    margin: 0;
+    background: linear-gradient(135deg, #fff7cc, #ffffff);
+    overflow: hidden;
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+
+  h1 {
+    margin-top: 30px;
+    color: #b8860b;
+    font-size: 26px;
+    padding: 0 20px;
+  }
+
+  p {
+    color: #6b4e00;
+    font-size: 18px;
+    margin-top: 8px;
+  }
+
+  .flor {
+    position: absolute;
+    font-size: 120px;
+    animation: aparecerDesvanecer 4s ease-in-out forwards;
+  }
+
+  @keyframes aparecerDesvanecer {
+    0%   { transform: scale(0); opacity: 0; }
+    20%  { transform: scale(1); opacity: 1; }
+    80%  { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.8); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<h1>
+  Cuando sientas que no puedes florecer,<br>
+  ve estas flores 🌻
+</h1>
+<p>Toca la pantalla</p>
+
+<!-- Música: A veces - TIMØ -->
+<iframe
+  width="0"
+  height="0"
+  src="https://www.youtube.com/embed/8w0iZxqzq4k?autoplay=1&loop=1&playlist=8w0iZxqzq4k"
+  frameborder="0"
+  allow="autoplay">
+</iframe>
+
+<script>
+function crearFlor(x, y) {
+  const flor = document.createElement("div");
+  flor.className = "flor";
+  flor.innerText = "🌻";
+
+  const offsetX = Math.random() * 200 - 100;
+  const offsetY = Math.random() * 200 - 100;
+
+  flor.style.left = (x + offsetX) + "px";
+  flor.style.top = (y + offsetY) + "px";
+
+  document.body.appendChild(flor);
+
+  // Eliminar después de la animación
+  setTimeout(() => {
+    flor.remove();
+  }, 4000);
+}
+
+document.addEventListener("click", (e) => {
+  crearFlor(e.clientX, e.clientY);
+});
+
+document.addEventListener("touchstart", (e) => {
+  crearFlor(e.touches[0].clientX, e.touches[0].clientY);
+});
+</script>
+
+</body>
+</html>
